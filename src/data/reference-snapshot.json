@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "name": "BBM PKS Business Intelligence snapshot",
+    "source": "bbm-pks-operations reference Supabase public read-only dataset",
+    "sourceUrl": "https://github.com/syafiqtheone-dev/bbm-pks-operations",
+    "fetchedAt": "2026-11-23T22:00:27.082867+00:00",
+    "recordCount": 0,
+    "firstDate": null,
+    "lastDate": null,
+    "quantityUnit": "KG",
+    "notes": "Supplier is represented by the factory until a separate supplier master is imported."
+  },
+  "factories": [
+    {
+      "id": "02cefb09-a510-4c3f-8d52-0a8bc0affe36",
+      "name": "PMK",
+      "code": "PMK",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "4cc2ec4d-83d1-45af-9683-b13f66316bfe",
+      "name": "STD",
+      "code": "STD",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "b24e4321-eb95-4e4f-8205-f0e111f7d741",
+      "name": "BSP",
+      "code": "BSP",
+      "status": "active",
+      "province": "Kalimantan Selatan"
+    },
+    {
+      "id": "e2279af8-bc26-42c0-8ef3-5ef0e77a16b1",
+      "name": "SINGALAND",
+      "code": "SINGALAND",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "38577967-830d-481f-9245-4c2208621b9d",
+      "name": "BGMPA",
+      "code": "BGMPA",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "d06a0597-1ebf-4167-a527-4a5f97b6a35b",
+      "name": "HASNUR",
+      "code": "HASNUR",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "c6a87ca3-87d2-4e14-b9f5-0a497bbe7cda",
+      "name": "SAFIRE",
+      "code": "SAFIRE",
+      "status": "active",
+      "province": "Kalimantan Selatan"
+    },
+    {
+      "id": "4ce232d7-6f87-4c34-b0a0-d3b9ee654391",
+      "name": "BIS",
+      "code": "BIS",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "bad731fa-2e9c-4cea-9ec7-282520d9c454",
+      "name": "KMB",
+      "code": "KMB",
+      "status": "active",
+      "province": "Kalimantan Selatan"
+    },
+    {
+      "id": "6d481c82-1793-463f-8875-9a00e0fda32f",
+      "name": "UNI",
+      "code": "PRIMACOM",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "0e16eb19-828d-4d2d-9fb4-6dd0e77f799c",
+      "name": "KRS",
+      "code": "KRS",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "5e0437e7-da0c-4c5b-a4e0-92d3220fe577",
+      "name": "BHL",
+      "code": "BUMI HUTANI LESTARI",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "5351f98b-66d2-4689-afb0-4ed4f235e198",
+      "name": "WNL",
+      "code": "WINDU NABATINDO LESTARI",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "586413b6-d325-4b66-b5c5-bf1b6e2e9834",
+      "name": "SCC",
+      "code": "SINAR CITRA CEMERLANG",
+      "status": "active",
+      "province": "Kalimantan"
+    },
+    {
+      "id": "8ca83e9c-b4e1-414b-baed-195723d40aaa",
+      "name": "PSP",
+      "code": "PELANTARAN SAWIT PERKASA",
+      "status": "active",
+      "province": "Kalimantan Selatan"
+    },
+    {
+      "id": "b2aa53b9-d1e9-4296-9aaa-55e01772836a",
+      "name": "KIP",
+      "code": "SINAR KENCANA INTI PERKASA",
+      "status": "active",
+      "province": "Kalimantan Selatan"
+    }
+  ],
+  "buyers": [
+    {
+      "id": "62fc789d-d27a-4a06-8bff-8c9cce08019d",
+      "name": "VERITAS AGRO NUSANTARA",
+      "code": "VAN",
+      "companyName": "PT VERITAS AGRO NUSANTARA",
+      "location": "SURABAYA",
+      "status": "active"
+    },
+    {
+      "id": "f7f1e30a-2994-412a-b96d-ed48d3b7334c",
+      "name": "OCTAYNE GREEN INDONESIA",
+      "code": "OGI",
+      "companyName": "PT OCTAYNE GREEN INDONESIA",
+      "location": "SURABAYA",
+      "status": "active"
+    },
+    {
+      "id": "52dd118d-2d33-40ce-95c6-21205b3ea170",
+      "name": "AGROS PANGAN INDONESIA",
+      "code": "AGROS",
+      "companyName": "PT AGROS PANGAN INDONESIA",
+      "location": "SURABAYA",
+      "status": "active"
+    },
+    {
+      "id": "470b7f24-64cf-4df4-a089-7a83e90cbd91",
+      "name": "JAYANATA SUKSES MANDIRI",
+      "code": "JSM",
+      "companyName": "CV JAYANATA SUKSES MANDIRI",
+      "location": "SURABAYA",
+      "status": "active"
+    },
+    {
+      "id": "76200137-5e82-452b-ad76-7f9efd59949e",
+      "name": "BERDIKARI MAJU BERSAMA SEJAHTERA",
+      "code": "BMBS",
+      "companyName": "CV BERDIKARI MAJU BERSAMA SEJAHTERA",
+      "location": "SURABAYA",
+      "status": "active"
+    },
+    {
+      "id": "922a9a25-7abd-4465-884e-3fe253a7c782",
+      "name": "YOBEL TRADE INDONESIA",
+      "code": "YOBEL",
+      "companyName": "PT YOBEL TRADE INDONESIA",
+      "location": "Surabaya",
+      "status": "active"
+    }
+  ],
+  "originRegions": [
+    {
+      "id": "92c36c5b-3bc6-4ad8-9978-b1477109421f",
+      "code": "BTL",
+      "name": "BATULICIN",
+      "province": "South Kalimantan"
+    },
+    {
+      "id": "e7e2ef44-783e-4fff-bf68-21d438444f47",
+      "code": "SPT",
+      "name": "SAMPIT",
+      "province": "Central Kalimantan"
+    },
+    {
+      "id": "d6393e81-5f9d-445b-938c-6035c98c4bf2",
+      "code": "BJM",
+      "name": "BANJARMASIN",
+      "province": "South Kalimantan"
+    }
+  ],
+  "destinations": [
+    {
+      "id": "97fa19dc-75dd-4629-80db-24e89138ab43",
+      "name": "SURABAYA"
+    },
+    {
+      "id": "d430c8ce-9c2c-4aac-b2cc-7642c8dc0c3c",
+      "name": "SEMARANG"
+    }
+  ],
+  "localDestinations": [
+    {
+      "id": "c5d9ba25-3e3f-4160-8b6f-03d1ec969938",
+      "name": "Stockpile Banjarmasin",
+      "locationType": "stockpile",
+      "openingBalanceMt": 231.86,
+      "openingBalanceDate": "2026-11-01"
+    }
+  ],
+  "deliveries": [],
+  "factoryTransactions": [
+    {
+      "id": "5fa15926-672d-4b5c-ac9c-6ba6f8351063",
+      "referenceNo": "DEP-20261110-0977",
+      "date": "2026-05-20",
+      "factoryId": "5351f98b-66d2-4689-afb0-4ed4f235e198",
+      "factory": "WNL",
+      "type": "deposit",
+      "quantityMt": 25.33,
+      "unitPriceIdrPerKg": 700.0,
+      "ppnRate": 11.0,
+      "subtotalIdr": 17731000.0,
+      "ppnAmountIdr": 1950410.0,
+      "totalAmountIdr": 19681410.0,
+      "deliveryId": null
+    }
+  ],
+  "overloadingRecords": [],
+  "settings": {
+    "monthlyTargetMt": 1500.0,
+    "currency": "IDR",
+    "companyName": "PT Borneo Bersinergi Mandiri"
+  }
+}

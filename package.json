@@ -1,0 +1,39 @@
+{
+  "name": "mahaka-operations",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mahaka Gama Borneo — PKS Logistics & Operations Management System (Midnight Enterprise).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "test": "node --import tsx test/test-deposit-ledger.mts && node --import tsx test/test-pud-engine.mts && node --import tsx test/test-container-engine.mts && node --import tsx test/test-reference-code.mts && node --import tsx test/test-monthly-reporting.mts && node --import tsx test/test-buyer-identity.mts && node --import tsx test/test-data-integrity.mts && node --import tsx test/test-multi-truck.mts"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "clsx": "^2.1.1",
+    "exceljs": "^4.4.0",
+    "jspdf": "^3.0.4",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^1.78.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "autoprefixer": "^10.4.20",
+    "oxlint": "^1.90.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "~5.7.2",
+    "vite": "^8.3.6"
+  }
+}
