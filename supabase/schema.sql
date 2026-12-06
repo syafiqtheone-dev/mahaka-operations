@@ -1,5 +1,5 @@
 -- ============================================================================
--- BBM OPERATIONS PRO — Supabase schema
+-- MAHAKA OPERATIONS - Supabase schema
 -- ----------------------------------------------------------------------------
 -- PRIMARY MODEL (used by the app today):
 --   The full operational dataset is stored as a single JSONB document in
@@ -11,7 +11,7 @@
 --   A fully relational schema is provided for teams that outgrow the single
 --   document. The app does not require it; enabling it is a migration step.
 --
--- Run in the Supabase SQL Editor (Dashboard → SQL Editor → New query).
+-- Run in the Supabase SQL Editor (Dashboard -> SQL Editor -> New query).
 -- ============================================================================
 
 -- ---------------------------------------------------------------------------
@@ -19,14 +19,14 @@
 -- ---------------------------------------------------------------------------
 create table if not exists public.datasets (
   id          text primary key,
-  name        text not null default 'BBM Operations Pro',
+  name        text not null default 'Mahaka Operations',
   data        jsonb not null,
   updated_at  timestamptz not null default now(),
   updated_by  uuid default auth.uid()
 );
 
 comment on table public.datasets is
-  'Full BBM Operations dataset (JSON document per workspace). Source of truth for the SPA.';
+  'Full Mahaka Operations dataset (JSON document per workspace). Source of truth for the SPA.';
 
 -- Keep updated_at / updated_by fresh on every write.
 create or replace function public.set_updated_at()
@@ -46,32 +46,39 @@ create trigger datasets_set_updated_at
   for each row execute function public.set_updated_at();
 
 -- ---------------------------------------------------------------------------
--- 2. Row Level Security — authenticated users only
+-- 2. Row Level Security - publishable (anon) key access
+-- ----------------------------------------------------------------------------
+-- This app is a single-workspace SPA with NO login: it connects using only the
+-- PUBLIC publishable (anon) key. The policies below grant the anon role
+-- read/write on the single workspace document. This is safe because the
+-- publishable key is designed to be public and the dataset holds one shared
+-- workspace (no per-user data). NEVER use a secret/service_role key in the app.
+-- If you later add authentication, switch roles from `anon` to `authenticated`.
 -- ---------------------------------------------------------------------------
 alter table public.datasets enable row level security;
 
-drop policy if exists "datasets read (authenticated)" on public.datasets;
-create policy "datasets read (authenticated)"
+drop policy if exists "datasets read (anon)" on public.datasets;
+create policy "datasets read (anon)"
   on public.datasets for select
-  to authenticated
+  to anon
   using (true);
 
-drop policy if exists "datasets insert (authenticated)" on public.datasets;
-create policy "datasets insert (authenticated)"
+drop policy if exists "datasets insert (anon)" on public.datasets;
+create policy "datasets insert (anon)"
   on public.datasets for insert
-  to authenticated
+  to anon
   with check (true);
 
-drop policy if exists "datasets update (authenticated)" on public.datasets;
-create policy "datasets update (authenticated)"
+drop policy if exists "datasets update (anon)" on public.datasets;
+create policy "datasets update (anon)"
   on public.datasets for update
-  to authenticated
+  to anon
   using (true)
   with check (true);
 
 -- The single workspace row the app reads/writes.
 insert into public.datasets (id, name, data)
-values ('primary', 'BBM Operations Pro', '{}'::jsonb)
+values ('primary', 'Mahaka Operations', '{}'::jsonb)
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------
