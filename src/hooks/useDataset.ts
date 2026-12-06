@@ -7,6 +7,8 @@ import { fetchCloudDataset, isSupabaseConfigured, saveCloudDataset, clearCloudDa
 const STORAGE_KEY = 'bbm-ops-pro-dataset-v1'
 const SEQUENCE_STORAGE_KEY = 'bbm-pks-bi-sequence-v1'
 
+type Setter = (updater: Dataset | ((prev: Dataset) => Dataset)) => void
+
 const DEFAULT_EXPEDITIONS: Expedition[] = [
   { id: 'exp-salam-pacific', name: 'Salam Pacific', prefix: 'SPNU' },
 ]
@@ -42,23 +44,32 @@ function loadDataset(): Dataset {
   }
 }
 
-export function useDataset() {
-  const [dataset, setDataset] = useState<Dataset>(loadDataset)
+export function useDataset(canEdit: boolean) {
+  const [dataset, setDatasetState] = useState<Dataset>(loadDataset)
   const [storageError, setStorageError] = useState('')
   const [cloudState, setCloudState] = useState<'local' | 'synced' | 'syncing' | 'error'>(
     isSupabaseConfigured ? 'local' : 'local',
   )
   const hydrated = useRef(false)
 
-  // Persist to localStorage on every change (local-first).
+  // In preview (read-only) mode, all writes are blocked at the source so no
+  // module can mutate the dataset even if an edit control slips through.
+  const setDataset = useCallback<Setter>((updater) => {
+    if (!canEdit) return
+    setDatasetState((prev) => (typeof updater === 'function' ? updater(prev) : updater))
+  }, [canEdit])
+
+  // Persist to localStorage on every change (local-first). Skip in preview so a
+  // visitor's empty local copy never overwrites the cached cloud dataset.
   useEffect(() => {
+    if (!canEdit) return
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(dataset))
       setStorageError('')
     } catch {
       setStorageError('Browser storage is full. Export your data before adding more records.')
     }
-  }, [dataset])
+  }, [dataset, canEdit])
 
   // On mount, pull the cloud document once when Supabase is configured.
   useEffect(() => {
@@ -74,9 +85,9 @@ export function useDataset() {
       .catch(() => setCloudState('error'))
   }, [])
 
-  // Debounced push to the cloud after local changes settle.
+  // Debounced push to the cloud after local changes settle (editors only).
   useEffect(() => {
-    if (!isSupabaseConfigured || !hydrated.current) return
+    if (!isSupabaseConfigured || !hydrated.current || !canEdit) return
     setCloudState('syncing')
     const handle = setTimeout(() => {
       saveCloudDataset(dataset)
@@ -84,7 +95,7 @@ export function useDataset() {
         .catch(() => setCloudState('error'))
     }, 1200)
     return () => clearTimeout(handle)
-  }, [dataset])
+  }, [dataset, canEdit])
 
   const resetToSnapshot = useCallback(() => {
     localStorage.removeItem(STORAGE_KEY)

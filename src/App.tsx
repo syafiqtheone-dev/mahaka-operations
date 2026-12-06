@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState, lazy, Suspense } from 'react'
-import { CalendarDays, CheckCircle2, Menu, XCircle } from 'lucide-react'
+import { useCallback, useMemo, useState, useEffect, lazy, Suspense } from 'react'
+import { CalendarDays, CheckCircle2, LogIn, LogOut, Menu, Shield, XCircle } from 'lucide-react'
 import { useDataset } from './hooks/useDataset'
 import { Sidebar } from './components/Sidebar'
 import type { Page } from './components/Sidebar'
@@ -25,6 +25,10 @@ const ExecutiveDashboard = lazy(() =>
 )
 import { collectMonths } from './lib/helpers'
 import { currentMonth, monthLabel } from './lib/format'
+import { onAuthChange, signOut } from './lib/auth'
+import { isSupabaseConfigured } from './lib/supabaseClient'
+import { SignInDialog } from './components/SignInDialog'
+import type { Session } from '@supabase/supabase-js'
 
 const PAGE_META: Record<Page, { title: string; subtitle: string }> = {
   executive: { title: 'Executive Dashboard', subtitle: 'Real-time operational overview' },
@@ -53,7 +57,24 @@ function ModuleLoading() {
 }
 
 export function App() {
-  const { dataset, setDataset, storageError, cloudState, resetToSnapshot, clearAllData } = useDataset()
+  // Auth: a signed-in user is an editor; otherwise the app is read-only preview.
+  // When cloud is not configured (local-only), treat the operator as editor.
+  const [session, setSession] = useState<Session | null>(null)
+  const [authReady, setAuthReady] = useState(!isSupabaseConfigured)
+  const [signInOpen, setSignInOpen] = useState(false)
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return
+    const unsub = onAuthChange((s) => {
+      setSession(s)
+      setAuthReady(true)
+    })
+    return unsub
+  }, [])
+
+  const canEdit = !isSupabaseConfigured || !!session
+
+  const { dataset, setDataset, storageError, cloudState, resetToSnapshot, clearAllData } = useDataset(canEdit)
   const [page, setPage] = useState<Page>('executive')
   const [month, setMonth] = useState<string>(currentMonth())
   const [mobileNav, setMobileNav] = useState(false)
@@ -109,6 +130,11 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-2">
+            {!canEdit && authReady ? (
+              <span className="hidden items-center gap-1.5 rounded-full border border-violet/25 bg-violet-soft px-2.5 py-1 text-[11px] font-semibold text-violet sm:inline-flex">
+                <Shield className="h-3 w-3" /> Preview
+              </span>
+            ) : null}
             <span
               className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold sm:inline-flex ${
                 cloudState === 'synced'
@@ -122,6 +148,24 @@ export function App() {
               <span className="h-1.5 w-1.5 rounded-full bg-current" />
               {cloudState === 'synced' ? 'Synced' : cloudState === 'syncing' ? 'Syncing' : cloudState === 'error' ? 'Local' : 'Local'}
             </span>
+            {isSupabaseConfigured && authReady ? (
+              canEdit ? (
+                <button
+                  onClick={async () => { await signOut(); notify('Signed out — preview mode') }}
+                  className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-line/70 bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+                  title={session?.user.email ?? 'Sign out'}
+                >
+                  <LogOut className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Sign out</span>
+                </button>
+              ) : (
+                <button
+                  onClick={() => setSignInOpen(true)}
+                  className="focus-ring inline-flex items-center gap-1.5 rounded-lg bg-accent px-2.5 py-1.5 text-xs font-semibold text-base transition-colors hover:bg-accent-soft"
+                >
+                  <LogIn className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Sign in to edit</span>
+                </button>
+              )
+            ) : null}
             <CalendarDays className="hidden h-4 w-4 text-ink-faint sm:block" />
             <Select value={month} onChange={(e) => setMonth(e.target.value)} className="h-9 w-[150px] text-xs">
               {months.map((m) => (
@@ -174,6 +218,12 @@ export function App() {
           </div>
         ))}
       </div>
+
+      <SignInDialog
+        open={signInOpen}
+        onClose={() => setSignInOpen(false)}
+        onSuccess={(m) => notify(m)}
+      />
     </div>
   )
 }

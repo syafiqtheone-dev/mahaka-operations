@@ -46,35 +46,41 @@ create trigger datasets_set_updated_at
   for each row execute function public.set_updated_at();
 
 -- ---------------------------------------------------------------------------
--- 2. Row Level Security - publishable (anon) key access
+-- 2. Row Level Security - public read, authenticated write
 -- ----------------------------------------------------------------------------
--- This app is a single-workspace SPA with NO login: it connects using only the
--- PUBLIC publishable (anon) key. The policies below grant the anon role
--- read/write on the single workspace document. This is safe because the
--- publishable key is designed to be public and the dataset holds one shared
--- workspace (no per-user data). NEVER use a secret/service_role key in the app.
--- If you later add authentication, switch roles from `anon` to `authenticated`.
--- ---------------------------------------------------------------------------
+-- Preview mode (NOT signed in) uses the PUBLIC publishable (anon) key and is
+-- READ-ONLY: anon may `select` but NOT insert/update/delete. Editing requires a
+-- signed-in editor (Supabase Auth), which uses the `authenticated` role for
+-- writes. The UI also hides edit controls in preview, but RLS is the real guard:
+-- a visitor cannot write even by calling the REST API directly.
 alter table public.datasets enable row level security;
 
-drop policy if exists "datasets read (anon)" on public.datasets;
-create policy "datasets read (anon)"
+-- Public read (preview + editors)
+drop policy if exists "datasets read (public)" on public.datasets;
+create policy "datasets read (public)"
   on public.datasets for select
-  to anon
+  to anon, authenticated
   using (true);
 
-drop policy if exists "datasets insert (anon)" on public.datasets;
-create policy "datasets insert (anon)"
+-- Authenticated write only
+drop policy if exists "datasets insert (authenticated)" on public.datasets;
+create policy "datasets insert (authenticated)"
   on public.datasets for insert
-  to anon
+  to authenticated
   with check (true);
 
-drop policy if exists "datasets update (anon)" on public.datasets;
-create policy "datasets update (anon)"
+drop policy if exists "datasets update (authenticated)" on public.datasets;
+create policy "datasets update (authenticated)"
   on public.datasets for update
-  to anon
+  to authenticated
   using (true)
   with check (true);
+
+drop policy if exists "datasets delete (authenticated)" on public.datasets;
+create policy "datasets delete (authenticated)"
+  on public.datasets for delete
+  to authenticated
+  using (true);
 
 -- The single workspace row the app reads/writes.
 insert into public.datasets (id, name, data)

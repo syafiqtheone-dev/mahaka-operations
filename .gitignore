@@ -35,3 +35,5 @@ pnpm-debug.log*
 # Local caches
 .cache/
 .vite/
+.vercel
+.env*
